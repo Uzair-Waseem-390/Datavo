@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int
     # gemini_api_key: str
     base_url: str
-    # FERNET_KEY: str
+    FERNET_KEY: str
     
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
