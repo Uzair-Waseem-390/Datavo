@@ -3,7 +3,8 @@ from models.user import User
 from core.database import engine, Base
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
-from routes import auth_routes
+from models.project import Project
+from routes import auth_routes, project_routes
 
 # Base.metadata.create_all(bind=engine)
 
@@ -33,7 +34,7 @@ app.add_middleware(
 
 
 app.include_router(auth_routes.router, prefix="/auth")
-
+app.include_router(project_routes.router, prefix="/projects")
 
 @app.get("/")
 def read_root():

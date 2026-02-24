@@ -1,7 +1,7 @@
 from sqlalchemy import Column, String, DateTime, Integer
+from sqlalchemy.orm import relationship
 from datetime import datetime
 from core.database import Base
-
 
 
 class User(Base):
@@ -11,6 +11,8 @@ class User(Base):
     full_name = Column(String, nullable=False)
     email = Column(String, unique=True, nullable=False)
     password_hash = Column(String, nullable=False)
-    gemini_api_key = Column(String, nullable=True)  # Encrypted, not unique (each user has their own)
+    gemini_api_key = Column(String, nullable=True)  # Encrypted
     created_at = Column(DateTime, default=datetime.utcnow)
-    
+
+    # Relationship
+    projects = relationship("Project", back_populates="user", cascade="all, delete-orphan")
