@@ -7,8 +7,15 @@ from models.project import Project
 from models.chat import ChatMessage
 from models.srs import SRSVersion, SRSSection
 from models.schema import SchemaPlan, Table, TableSchema, SchemaVersion
-from routes import auth_routes, project_routes, chat_routes, elicitation_routes, srs_routes, schema_routes
-
+from routes import (
+    auth_routes, 
+    project_routes, 
+    chat_routes, 
+    elicitation_routes, 
+    srs_routes, 
+    schema_routes,
+    export_routes
+)
 # Base.metadata.create_all(bind=engine)
 
 
@@ -42,6 +49,7 @@ app.include_router(chat_routes.router)
 app.include_router(elicitation_routes.router)
 app.include_router(srs_routes.router)
 app.include_router(schema_routes.router)
+app.include_router(export_routes.router)
 
 
 @app.get("/")
