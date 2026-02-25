@@ -11,7 +11,7 @@ from models.project import Project
 from schemas import project_schema
 
 
-router = APIRouter(tags=["Projects"])
+router = APIRouter(prefix="/projects", tags=["Projects"])
 
 
 @router.post("/", response_model=project_schema.ProjectResponse, status_code=status.HTTP_201_CREATED)

@@ -4,7 +4,8 @@ from core.database import engine, Base
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 from models.project import Project
-from routes import auth_routes, project_routes
+from models.chat import ChatMessage
+from routes import auth_routes, project_routes, chat_routes, elicitation_routes
 
 # Base.metadata.create_all(bind=engine)
 
@@ -33,8 +34,11 @@ app.add_middleware(
 )
 
 
-app.include_router(auth_routes.router, prefix="/auth")
-app.include_router(project_routes.router, prefix="/projects")
+app.include_router(auth_routes.router)
+app.include_router(project_routes.router)
+app.include_router(chat_routes.router)
+app.include_router(elicitation_routes.router)
+
 
 @app.get("/")
 def read_root():

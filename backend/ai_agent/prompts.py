@@ -1,7 +1,3 @@
-
-
-
-
 rule = """You are a backend AI engine.
 No assumptions. No invention.
 Use only provided data.
@@ -12,27 +8,53 @@ If JSON is invalid, regenerate."""
 
 
 
-elicitation_prompt = f"""{rule},
+elicitation_prompt = f"""{rule}
 You are in REQUIREMENT_ELICITATION mode.
 
 Goal:
-Update the structured project state.
+Update the structured project state based on user message.
 
 Rules:
 - Do NOT assume missing requirements.
 - Ask precise clarification questions if needed.
 - Do NOT add features not mentioned.
 - Keep output minimal.
+- The updated_state must maintain the same structure as input.
+- Must add the open_questions insidet the structured state and also in the "open_questions:List", so you've to write questions two times
+- Do this loop again and again until you receive all the required information.
 
-Return JSON:
-{
-  "updated_state": {...},
-  "open_questions": ["..."],
+Current structured state format:
+{{
+  "project_name": "",
+  "actors": [],
+  "entities": [],
+  "features": [],
+  "business_rules": [],
+  "constraints": [],
+  "non_functional_requirements": [],
+  "assumptions": [],
+  "open_questions": []
+}}
+
+Return JSON exactly in this format:
+{{
+  "updated_state": {{
+    "project_name": "string",
+    "actors": ["string"],
+    "entities": ["string"],
+    "features": ["string"],
+    "business_rules": ["string"],
+    "constraints": ["string"],
+    "non_functional_requirements": ["string"],
+    "assumptions": ["string"],
+    "open_questions": ["string"]
+  }},
+  "open_questions": ["string"],
   "is_complete": true/false
-}"""
+}}"""
 
 
-srs_prompt = f"""{rule},
+srs_prompt = f"""{rule}
 You are in SRS_SECTION mode.
 
 Goal:
@@ -45,13 +67,13 @@ Rules:
 - No assumptions.
 
 Return JSON:
-{
+{{
   "section_title": "...",
   "content": "..."
-}"""
+}}"""
 
 
-srs_revision_prompt = f"""{rule},
+srs_revision_prompt = f"""{rule}
 You are in SRS_REVISION mode.
 
 Goal:
@@ -64,13 +86,12 @@ Rules:
 - Use structured_state as source of truth.
 
 Return JSON:
-{
+{{
   "section_title": "...",
   "updated_content": "..."
-}"""
+}}"""
 
-
-table_list_prompt = f"""{rule},
+table_list_prompt = f"""{rule}
 You are in TABLE_LIST mode.
 
 Goal:
@@ -83,18 +104,18 @@ Rules:
 - No assumptions.
 
 Return JSON:
-{
+{{
   "tables": [
-    {
+    {{
       "name": "...",
       "description": "..."
-    }
+    }}
   ]
-}"""
+}}"""
 
 
 
-table_schema_prompt = f"""{rule},
+table_schema_prompt = f"""{rule}
 You are in TABLE_SCHEMA mode.
 
 Goal:
@@ -108,21 +129,20 @@ Rules:
 - Include primary key and foreign keys only if explicitly required.
 
 Return JSON:
-{
+{{
   "table_name": "...",
   "columns": [
-    {
+    {{
       "name": "...",
       "type": "...",
       "nullable": true/false,
       "primary_key": true/false,
       "foreign_key": "table.column" or null
-    }
+    }}
   ]
-}"""
+}}"""
 
-
-table_schema_revision_prompt = f"""{rule},
+table_schema_revision_prompt = f"""{rule}
 You are in SCHEMA_REVISION mode.
 
 Goal:
@@ -134,9 +154,7 @@ Rules:
 - Preserve existing valid fields unless told to remove.
 
 Return JSON:
-{
+{{
   "table_name": "...",
-  "updated_schema": {...}
-}"""
-
-
+  "updated_schema": {{...}}
+}}"""

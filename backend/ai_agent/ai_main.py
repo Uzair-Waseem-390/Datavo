@@ -1,16 +1,15 @@
-from agents import Runner, set_tracing_disabled, Agent
+from agents import Runner, set_tracing_disabled, Agent, AgentOutputSchema
 from agents import AsyncOpenAI, OpenAIChatCompletionsModel
+from sqlalchemy.orm import Session
 
-import prompts
-import output_agent
+from . import prompts
+from . import output_agent
 
-from core.configs import base_url
+from core.configs import settings
 from core.security import decrypt_api_key
 from models.user import User
 
 set_tracing_disabled(True)
-
-
 
 
 def get_llm_model(user: User):
@@ -21,7 +20,7 @@ def get_llm_model(user: User):
 
     client = AsyncOpenAI(
         api_key=decrypted_key,
-        base_url=base_url
+        base_url=settings.base_url
     )
 
     model = OpenAIChatCompletionsModel(
@@ -30,7 +29,6 @@ def get_llm_model(user: User):
     )
 
     return model
-
 
 
 def get_phase_config(project_phase: str):
@@ -90,13 +88,12 @@ def get_phase_config(project_phase: str):
     return phase_map[project_phase]
 
 
-
-
 def ai_services(
     user_id: int,
     project_phase: str,
     user_message: str,
     current_structure_state: dict | None = None,
+    db: Session = None
 ):
     """
     Main AI execution service
@@ -106,7 +103,11 @@ def ai_services(
         # -------------------------------------------------
         # 1️⃣ Fetch User
         # -------------------------------------------------
-        user = User.get_by_id(user_id)
+        from core.database import SessionLocal
+        if not db:
+            db = SessionLocal()
+        
+        user = User.get_by_id(user_id, db)
         if not user:
             return {"error": "User not found"}
 
@@ -121,17 +122,26 @@ def ai_services(
         model = get_llm_model(user)
 
         # -------------------------------------------------
-        # 4️⃣ Build Agent
+        # 4️⃣ Create AgentOutputSchema with strict_json_schema=False
+        # -------------------------------------------------
+        # Wrap the output schema to disable strict JSON schema
+        output_schema = AgentOutputSchema(
+            phase_config["output_schema"],
+            strict_json_schema=False
+        )
+
+        # -------------------------------------------------
+        # 5️⃣ Build Agent
         # -------------------------------------------------
         agent = Agent(
             name=phase_config["agent_name"],
             instructions=phase_config["prompt"],
             model=model,
-            output_type=phase_config["output_schema"],
+            output_type=output_schema,  # Use wrapped schema
         )
 
         # -------------------------------------------------
-        # 5️⃣ Prepare Input
+        # 6️⃣ Prepare Input
         # -------------------------------------------------
         runner_input = f"""
 User Message:
@@ -142,7 +152,7 @@ Current Structure State:
 """
 
         # -------------------------------------------------
-        # 6️⃣ Execute Agent
+        # 7️⃣ Execute Agent
         # -------------------------------------------------
         result = Runner.run_sync(
             starting_agent=agent,
@@ -150,26 +160,18 @@ Current Structure State:
         )
 
         # -------------------------------------------------
-        # 7️⃣ Return Structured Output
+        # 8️⃣ Return Structured Output
         # -------------------------------------------------
+        print(f"Agent execution completed")  # Debug
+        print(f"Result type: {type(result.final_output)}")  # Debug
         return result.final_output
+
 
     except Exception as e:
         print(f"AI Service Error: {e}")
         return {
-            "error": "An error occurred while processing your request."
+            "error": f"An error occurred while processing your request: {str(e)}"
         }
-
-
-
-
-
-
-
-
-
-
-
 
 
 

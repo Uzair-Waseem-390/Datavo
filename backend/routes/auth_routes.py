@@ -6,7 +6,7 @@ from core import security
 from schemas import token_schema, user_schema
 
 
-router = APIRouter(tags=["Authentication"])
+router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
 # {
@@ -125,3 +125,4 @@ async def update_api_key(
     db.refresh(current_user)
     
     return {"message": "API key updated successfully"}
+

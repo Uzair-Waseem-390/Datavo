@@ -1,5 +1,5 @@
 from sqlalchemy import Column, String, DateTime, Integer
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import relationship, Session
 from datetime import datetime
 from core.database import Base
 
@@ -16,3 +16,17 @@ class User(Base):
 
     # Relationship
     projects = relationship("Project", back_populates="user", cascade="all, delete-orphan")
+    chat_messages = relationship("ChatMessage", back_populates="user", cascade="all, delete-orphan")
+
+
+    @classmethod
+    def get_by_id(cls, user_id: int, db: Session = None):
+        """
+        Get user by ID.
+        Note: This requires a database session. In ai_main.py, you'll need to pass db session.
+        We'll need to modify ai_main.py to accept db session.
+        """
+        from core.database import SessionLocal
+        if not db:
+            db = SessionLocal()
+        return db.query(cls).filter(cls.user_id == user_id).first()
