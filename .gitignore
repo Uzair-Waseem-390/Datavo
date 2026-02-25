@@ -14,7 +14,9 @@ wheels/
 
 .env
 
-
+# Exports
+exports/
+*.sql
 
 
 
