@@ -2,6 +2,7 @@ from .user import User
 from .project import Project
 from .chat import ChatMessage
 from .srs import SRSVersion, SRSSection
+from .schema import SchemaPlan, Table, TableSchema, SchemaVersion
 
 
 __all__ = [
@@ -9,5 +10,9 @@ __all__ = [
     'Project',
     'ChatMessage',
     'SRSVersion',
-    'SRSSection'
+    'SRSSection',
+    'SchemaPlan',
+    'Table',
+    'TableSchema',
+    'SchemaVersion'
 ]
