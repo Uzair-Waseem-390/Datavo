@@ -5,7 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.utils import get_openapi
 from models.project import Project
 from models.chat import ChatMessage
-from routes import auth_routes, project_routes, chat_routes, elicitation_routes
+from models.srs import SRSVersion, SRSSection
+from routes import auth_routes, project_routes, chat_routes, elicitation_routes, srs_routes
 
 # Base.metadata.create_all(bind=engine)
 
@@ -38,6 +39,7 @@ app.include_router(auth_routes.router)
 app.include_router(project_routes.router)
 app.include_router(chat_routes.router)
 app.include_router(elicitation_routes.router)
+app.include_router(srs_routes.router)
 
 
 @app.get("/")

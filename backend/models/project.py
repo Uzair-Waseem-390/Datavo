@@ -25,7 +25,7 @@ class Project(Base):
     # Relationships
     user = relationship("User", back_populates="projects")
     chat_messages = relationship("ChatMessage", back_populates="project", cascade="all, delete-orphan")
-    
+    srs_versions = relationship("SRSVersion", back_populates="project", cascade="all, delete-orphan")
     # Will add relationships for SRS sections, schema plans etc. later
     # srs_sections = relationship("SRSSection", back_populates="project", cascade="all, delete-orphan")
     # schema_plans = relationship("SchemaPlan", back_populates="project", cascade="all, delete-orphan")
