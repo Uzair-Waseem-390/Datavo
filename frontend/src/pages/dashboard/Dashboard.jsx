@@ -81,8 +81,12 @@ const Dashboard = () => {
             navigate(`/project/${projectId}/elicitation`);
         } else if (phase === 'PHASE_SRS_GENERATION' || phase === 'PHASE_SRS_REVIEW') {
             navigate(`/project/${projectId}/srs`);
-        } else if (phase && phase.includes('SCHEMA')) {
+        } else if (phase === 'PHASE_SCHEMA_PLANNING') {
+            navigate(`/project/${projectId}/schema/plan`);
+        } else if (phase === 'PHASE_SCHEMA_GENERATION' || phase === 'PHASE_SCHEMA_REVIEW') {
             navigate(`/project/${projectId}/schema`);
+        } else if (phase === 'PHASE_FINALIZED') {
+            navigate(`/project/${projectId}/export`);
         } else {
             navigate(`/project/${projectId}`);
         }

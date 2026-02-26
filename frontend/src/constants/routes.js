@@ -14,10 +14,10 @@ export const ROUTES = {
     // Elicitation
     PROJECT_ELICITATION: '/project/:projectId/elicitation',
     
-    // SRS (to be implemented)
+    // SRS
     PROJECT_SRS: '/project/:projectId/srs',
     
-    // Schema (to be implemented)
+    // Schema
     PROJECT_SCHEMA_PLAN: '/project/:projectId/schema/plan',
     PROJECT_SCHEMA: '/project/:projectId/schema',
     
