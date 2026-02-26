@@ -7,6 +7,7 @@ import Dashboard from './pages/dashboard/Dashboard';
 import NewProject from './pages/project/NewProject';
 import ElicitationChat from './pages/project/elicitation/ElicitationChat';
 import { ROUTES } from './constants/routes';
+import SRSGeneration from './pages/project/srs/SRSGeneration';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -57,6 +58,11 @@ function AppContent() {
             <Route path={ROUTES.DASHBOARD} element={
                 <ProtectedRoute>
                     <Dashboard />
+                </ProtectedRoute>
+            } />
+            <Route path="/project/:projectId/srs" element={
+                <ProtectedRoute>
+                    <SRSGeneration />
                 </ProtectedRoute>
             } />
             

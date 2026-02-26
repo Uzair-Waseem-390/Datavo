@@ -77,7 +77,6 @@ const Dashboard = () => {
     };
 
     const handleProjectClick = (projectId, phase) => {
-        // Navigate based on project phase
         if (phase === 'PHASE_ELICITATION') {
             navigate(`/project/${projectId}/elicitation`);
         } else if (phase === 'PHASE_SRS_GENERATION' || phase === 'PHASE_SRS_REVIEW') {
