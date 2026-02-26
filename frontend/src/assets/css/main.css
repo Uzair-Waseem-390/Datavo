@@ -1,0 +1,75 @@
+/* src/assets/css/main.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  /* Premium gradient backgrounds */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600;
+  }
+  
+  .gradient-hover {
+    @apply hover:from-blue-700 hover:to-indigo-700 transition-all duration-200;
+  }
+  
+  /* Card styles */
+  .premium-card {
+    @apply bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 border border-gray-100;
+  }
+  
+  /* Input styles */
+  .premium-input {
+    @apply w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200;
+  }
+  
+  /* Button styles */
+  .btn-primary {
+    @apply gradient-primary gradient-hover text-white font-medium px-6 py-2.5 rounded-lg shadow-sm;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-gray-700 font-medium px-6 py-2.5 rounded-lg border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 shadow-sm;
+  }
+  
+  /* Chat message animations */
+  .message-appear {
+    @apply animate-fadeInUp;
+  }
+  
+  /* Thinking animation */
+  .thinking-dot {
+    @apply w-2 h-2 bg-blue-500 rounded-full animate-bounce;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fadeInUp {
+    animation: fadeInUp 0.3s ease-out;
+  }
+  
+  .animate-bounce-delay-1 {
+    animation-delay: 0.1s;
+  }
+  
+  .animate-bounce-delay-2 {
+    animation-delay: 0.2s;
+  }
+}
