@@ -1,17 +1,28 @@
-// src/constants/routes.js
 export const ROUTES = {
     // Auth routes
     LOGIN: '/login',
     REGISTER: '/register',
     FORGOT_PASSWORD: '/forgot-password',
     
-    // Protected routes
+    // Dashboard
     DASHBOARD: '/dashboard',
-    PROJECT: '/project/:id',
-    PROJECT_ELICITATION: '/project/:id/elicitation',
-    PROJECT_SRS: '/project/:id/srs',
-    PROJECT_SCHEMA: '/project/:id/schema',
-    PROJECT_EXPORT: '/project/:id/export',
+    
+    // Project routes
+    NEW_PROJECT: '/project/new',
+    PROJECT_DETAIL: '/project/:projectId',
+    
+    // Elicitation
+    PROJECT_ELICITATION: '/project/:projectId/elicitation',
+    
+    // SRS (to be implemented)
+    PROJECT_SRS: '/project/:projectId/srs',
+    
+    // Schema (to be implemented)
+    PROJECT_SCHEMA_PLAN: '/project/:projectId/schema/plan',
+    PROJECT_SCHEMA: '/project/:projectId/schema',
+    
+    // Export
+    PROJECT_EXPORT: '/project/:projectId/export',
     
     // Settings
     SETTINGS: '/settings',

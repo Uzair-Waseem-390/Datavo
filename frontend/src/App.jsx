@@ -4,6 +4,8 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import Dashboard from './pages/dashboard/Dashboard';
+import NewProject from './pages/project/NewProject';
+import ElicitationChat from './pages/project/elicitation/ElicitationChat';
 import { ROUTES } from './constants/routes';
 
 // Protected Route Component
@@ -21,7 +23,7 @@ const ProtectedRoute = ({ children }) => {
     return isAuthenticated ? children : <Navigate to={ROUTES.LOGIN} />;
 };
 
-// Public Route Component (redirects to dashboard if already authenticated)
+// Public Route Component
 const PublicRoute = ({ children }) => {
     const { isAuthenticated, isLoading } = useAuth();
     
@@ -58,15 +60,33 @@ function AppContent() {
                 </ProtectedRoute>
             } />
             
-            {/* Redirect root to dashboard or login based on auth */}
+            <Route path={ROUTES.NEW_PROJECT} element={
+                <ProtectedRoute>
+                    <NewProject />
+                </ProtectedRoute>
+            } />
+            
+            <Route path={ROUTES.PROJECT_ELICITATION} element={
+                <ProtectedRoute>
+                    <ElicitationChat />
+                </ProtectedRoute>
+            } />
+            
+            {/* Redirect root to dashboard */}
             <Route path="/" element={<Navigate to={ROUTES.DASHBOARD} />} />
             
-            {/* 404 - You can create a NotFound component */}
+            {/* 404 */}
             <Route path="*" element={
                 <div className="min-h-screen flex items-center justify-center">
                     <div className="text-center">
                         <h1 className="text-4xl font-bold text-gray-900">404</h1>
                         <p className="text-gray-600 mt-2">Page not found</p>
+                        <button 
+                            onClick={() => window.location.href = '/dashboard'}
+                            className="mt-4 text-blue-600 hover:text-blue-700"
+                        >
+                            Go to Dashboard
+                        </button>
                     </div>
                 </div>
             } />
@@ -76,7 +96,12 @@ function AppContent() {
 
 function App() {
     return (
-        <Router>
+        <Router 
+        future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+    }}
+    >
             <AuthProvider>
                 <AppContent />
             </AuthProvider>
