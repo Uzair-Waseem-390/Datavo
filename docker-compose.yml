@@ -5,13 +5,32 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     container_name: fastapi_backend
+    # Provide SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES, BASE_URL and
+    # FERNET_KEY in backend/.env (see the README).
+    env_file:
+      - backend/.env
     ports:
       - "8000:8000"
+    volumes:
+      - datavo_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_BACKEND_URL: http://localhost:8000
     container_name: react_frontend
     ports:
       - "3000:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+
+volumes:
+  datavo_data:

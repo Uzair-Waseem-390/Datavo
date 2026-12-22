@@ -1,5 +1,7 @@
 # Datavo — AI Database Schema Architect
 
+[![CI](https://github.com/Uzair-Waseem-390/Datavo/actions/workflows/ci.yml/badge.svg)](https://github.com/Uzair-Waseem-390/Datavo/actions/workflows/ci.yml)
+
 Datavo turns a plain-language conversation about your product into a reviewed, versioned database design. An AI assistant interviews you, writes a Software Requirements Specification (SRS), plans the tables, designs each table's columns and relationships, and exports ready-to-run SQL for PostgreSQL, MySQL or SQLite.
 
 **Stack:** FastAPI · SQLAlchemy · SQLite · Pydantic v2 · OpenAI Agents SDK (Gemini through its OpenAI-compatible endpoint) · JWT auth · React (Vite) · Tailwind CSS
@@ -79,7 +81,7 @@ cd backend
 uv run uvicorn main:app --reload        # http://localhost:8000
 ```
 
-The app uses a local SQLite file, `backend/datavo.db`. Tables are created from the SQLAlchemy models, so on the very first run, uncomment the `Base.metadata.create_all(bind=engine)` line in `backend/main.py`.
+The app uses a local SQLite file, `backend/datavo.db` (set `DATAVO_DB_PATH` to put it elsewhere). Missing tables are created automatically on startup.
 
 **4. Run the frontend:**
 
@@ -99,6 +101,35 @@ CORS is already configured for `localhost:3000` and `localhost:5173`.
 
 **5. Try it.** Register, paste your Gemini key under settings, create a project and start the elicitation chat.
 
+## Run with Docker
+
+With `backend/.env` created as above:
+
+```bash
+docker compose up --build
+```
+
+- Frontend: http://localhost:3000
+- API and docs: http://localhost:8000/docs
+
+The SQLite database is stored in a named Docker volume (`datavo_data`), so it survives restarts. `backend/.env` is passed to the container at runtime and is never copied into the image.
+
+## Tests
+
+The backend has an automated suite of 86 tests, run on every push by GitHub Actions. It needs no API key, no network and no real database: it uses dummy settings and a temporary SQLite file, and replaces the Gemini key check with a stub.
+
+```bash
+uv sync --group dev
+uv run pytest
+```
+
+| Test module | Covers |
+|---|---|
+| `test_sql_generator.py` | Type mapping, PostgreSQL / MySQL / SQLite output, and the generated SQLite script executing for real with foreign-key and unique constraints enforced |
+| `test_security.py` | Argon2 password hashing, Fernet key encryption, JWT creation, expiry and tamper checks |
+| `test_auth_routes.py` | Register, login, `/me`, API-key update: duplicate accounts, bad credentials, secrets never returned or stored in plain text |
+| `test_app.py` | App starts, OpenAPI routes exist, project routes require authentication |
+
 ## Project structure
 
 ```
@@ -110,8 +141,10 @@ Datavo/
 │   ├── routes/       # auth, projects, chat, elicitation, srs, schema, export
 │   ├── schemas/      # Pydantic request/response models
 │   ├── services/     # elicitation, srs, schema, project, export, sql_generator
+│   ├── tests/        # pytest suite
 │   └── main.py
 ├── frontend/         # React + Vite + Tailwind
+├── .github/workflows/ci.yml
 ├── docker-compose.yml
 └── pyproject.toml    # dependencies (managed with uv)
 ```

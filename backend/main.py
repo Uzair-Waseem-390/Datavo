@@ -16,7 +16,9 @@ from routes import (
     schema_routes,
     export_routes
 )
-# Base.metadata.create_all(bind=engine)
+# Create any missing tables on startup (safe to run repeatedly). Without this a
+# fresh database, e.g. in Docker, starts with no tables.
+Base.metadata.create_all(bind=engine)
 
 
 

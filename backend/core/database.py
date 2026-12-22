@@ -1,10 +1,15 @@
+import os
+from pathlib import Path
+
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from .configs import BASE_DIR
 
 
-DATABASE_PATH = BASE_DIR / "datavo.db"
+# Defaults to backend/datavo.db. Docker and the test suite set DATAVO_DB_PATH
+# so the database lives on a volume / in a temp folder instead.
+DATABASE_PATH = Path(os.getenv("DATAVO_DB_PATH") or BASE_DIR / "datavo.db")
 
 SQLALCHEMY_DATABASE_URL = f"sqlite:///{DATABASE_PATH}"
 
